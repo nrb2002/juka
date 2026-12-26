@@ -9,7 +9,7 @@ define('APP_ENV', 'development');
 define('APP_DEBUG', true);
 
 // Application URL
-define('BASE_URL', '/myJobs');
+define('BASE_URL', '/juka');
 
 // Server timezone
 date_default_timezone_set('Africa/Kinshasa');

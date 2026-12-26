@@ -1,0 +1,239 @@
+
+:root {
+    /* JUKA Brand Colors */
+    --juka-primary: #078ACB;
+    --juka-sky: #42C8F5;
+    --juka-dark: #07558F;
+    --juka-gold: #F5B51B;
+
+    /* Interface Colors */
+    --juka-light: #F3FAFE;
+    --juka-white: #FFFFFF;
+    --juka-text: #243B53;
+    --juka-muted: #718096;
+    --juka-border: #DCEEF7;
+
+    /* Effects */
+    --juka-shadow: 0 8px 25px rgba(7, 85, 143, 0.08);
+    --juka-radius: 16px;
+}
+
+/* General */
+body {
+    font-family: Arial, sans-serif;
+    color: var(--juka-text);
+    background-color: var(--juka-white);
+}
+
+a {
+    color: var(--juka-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--juka-dark);
+}
+
+.text-primary {
+    color: var(--juka-primary) !important;
+}
+
+.text-muted {
+    color: var(--juka-muted) !important;
+}
+
+.bg-primary {
+    background-color: var(--juka-primary) !important;
+}
+
+.border-primary {
+    border-color: var(--juka-primary) !important;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--juka-primary);
+    border-color: var(--juka-primary);
+    color: var(--juka-white);
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--juka-dark);
+    border-color: var(--juka-dark);
+    color: var(--juka-white);
+    transform: translateY(-1px);
+}
+
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--juka-dark) !important;
+    border-color: var(--juka-dark) !important;
+    box-shadow: 0 0 0 0.25rem rgba(66, 200, 245, 0.25) !important;
+}
+
+.btn-outline-primary {
+    color: var(--juka-primary);
+    border-color: var(--juka-primary);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--juka-primary);
+    border-color: var(--juka-primary);
+    color: var(--juka-white);
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(
+        135deg,
+        var(--juka-light),
+        var(--juka-white)
+    );
+}
+
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+.hero-section h1 {
+    color: var(--juka-dark);
+}
+
+.hero-section h1 span {
+    color: var(--juka-primary);
+}
+
+.hero-section .lead {
+    color: var(--juka-muted);
+}
+
+.hero-card {
+    background: var(--juka-white);
+    border-radius: 20px;
+    box-shadow: var(--juka-shadow);
+    border: 1px solid var(--juka-border);
+}
+
+/* Icons */
+.hero-icon {
+    background: rgba(66, 200, 245, 0.15);
+    color: var(--juka-dark);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 24px;
+}
+
+.feature-icon {
+    font-size: 35px;
+    color: var(--juka-primary);
+}
+
+/* Opportunities */
+.opportunity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.opportunity-item > span {
+    font-weight: bold;
+    font-size: 18px;
+    color: var(--juka-gold);
+}
+
+/* Feature Cards */
+.feature-card {
+    border-radius: var(--juka-radius);
+    border: 1px solid var(--juka-border);
+    background: var(--juka-white);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--juka-shadow);
+    border-color: var(--juka-sky);
+}
+
+/* Employer Banner */
+.employer-banner {
+    background: linear-gradient(
+        120deg,
+        var(--juka-dark),
+        var(--juka-primary)
+    );
+    color: var(--juka-white);
+    border-radius: 20px;
+}
+
+.employer-banner .btn {
+    background-color: var(--juka-gold);
+    border-color: var(--juka-gold);
+    color: var(--juka-dark);
+    font-weight: 700;
+}
+
+.employer-banner .btn:hover {
+    background-color: #E5A500;
+    border-color: #E5A500;
+}
+
+/* Forms */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--juka-sky);
+    box-shadow: 0 0 0 0.2rem rgba(66, 200, 245, 0.2);
+}
+
+/* Badges */
+.badge.bg-warning {
+    background-color: var(--juka-gold) !important;
+    color: var(--juka-dark);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2.4rem;
+    }
+
+    .hero-section .lead {
+        font-size: 1rem;
+    }
+
+    .employer-banner {
+        padding: 2rem !important;
+    }
+}
+
+
+/* JUKA Logo */
+.juka-logo {
+    display: block;
+    width: 96px;
+    height: auto;
+    /* max-height: 65px; */
+    object-fit: contain;
+}
+
+.navbar-brand {
+    padding: 0;
+}
+
+@media (max-width: 576px) {
+    .juka-logo {
+        width: 48px;
+        /* max-height: 55px; */
+    }
+}
+
+/* Séparateur jaune entre le logo et le menu mobile */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        border-top: 2px solid #F5B51B;
+        margin-top: 15px;
+        padding-top: 15px;
+    }
+}

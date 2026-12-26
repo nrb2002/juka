@@ -27,25 +27,26 @@ function requireAuth(): void
 }
 
 /**
- * Log out the current user.
+ * Check whether the current user has a specific role.
  */
-function logoutUser(): void
+function hasRole(string $role): bool
 {
-    $_SESSION = [];
+    $roles = $_SESSION['roles'] ?? [];
 
-    if (ini_get('session.use_cookies')) {
-        $params = session_get_cookie_params();
+    return in_array($role, $roles, true);
+}
 
-        setcookie(
-            session_name(),
-            '',
-            time() - 42000,
-            $params['path'],
-            $params['domain'],
-            $params['secure'],
-            $params['httponly']
-        );
+/**
+ * Restrict access to users with at least one required role.
+ */
+function requireRole(string ...$requiredRoles): void
+{
+    requireAuth();
+
+    $userRoles = $_SESSION['roles'] ?? [];
+
+    if (empty(array_intersect($requiredRoles, $userRoles))) {
+        http_response_code(403);
+        exit('Accès refusé. Vous n’avez pas les autorisations nécessaires.');
     }
-
-    session_destroy();
 }
