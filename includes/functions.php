@@ -45,3 +45,35 @@ function redirect(string $path): void
     header('Location: ' . appUrl($path));
     exit;
 }
+
+
+/**
+ * Destroy the authenticated user session.
+ */
+function logoutUser(): void
+{
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        return;
+    }
+
+    // Clear all session data.
+    $_SESSION = [];
+
+    // Remove the session cookie.
+    if (ini_get('session.use_cookies')) {
+        $params = session_get_cookie_params();
+
+        setcookie(session_name(), '', [
+            'expires' => time() - 42000,
+            'path' => $params['path'],
+            'domain' => $params['domain'],
+            'secure' => $params['secure'],
+            'httponly' => $params['httponly'],
+            'samesite' => $params['samesite'] ?? 'Lax'
+        ]);
+    }
+
+    // Destroy the session.
+    session_destroy();
+}
+

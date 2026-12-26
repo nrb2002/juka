@@ -16,7 +16,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
     session_set_cookie_params([
         'lifetime' => SESSION_LIFETIME,
-        'path' => '/myJobs/',
+        'path' => '/juka/',
         'domain' => '',
  
         'secure' => true,

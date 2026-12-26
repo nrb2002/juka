@@ -32,7 +32,7 @@ $isAuthenticated = isLoggedIn();
                 src="<?= e(appUrl('assets/images/juka-logo.png')) ?>"
                 alt="Juka"
                 class="juka-logo"
-                width="96"
+                width="192"
             >
         </a>
 
@@ -109,12 +109,12 @@ $isAuthenticated = isLoggedIn();
 
                     <a href="<?= e(appUrl('register.php')) ?>"
                        class="btn btn-primary btn-lg">
-                        Trouver un emploi
+                        Voir les dernières offres d'emploi
                     </a>
 
-                    <a href="<?= e(appUrl('register.php')) ?>"
+                    <a href="<?= e(appUrl('dashboard.php')) ?>"
                        class="btn btn-outline-dark btn-lg">
-                        Recruter des talents
+                        Accéder à mon espace membre
                     </a>
 
                 </div>

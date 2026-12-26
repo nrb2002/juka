@@ -86,9 +86,10 @@ try {
 
     // Store authenticated user in session
     $_SESSION['user_id'] = (int) $user['id'];
-    $_SESSION['user_name'] = $user['first_name'];
+    $_SESSION['first_name'] = $user['first_name'];
+    $_SESSION['last_name'] = $user['last_name'];
     $_SESSION['user_email'] = $user['email'];
-    $_SESSION['user_roles'] = $roles;
+    $_SESSION['roles'] = $roles;
 
     // Update last login
     $updateStmt = $pdo->prepare(
@@ -99,7 +100,7 @@ try {
 
     jsonResponse([
         'success' => true,
-        'message' => 'Login successful.',
+        'message' => 'Connexion réussie!',
         'user' => [
             'id' => (int) $user['id'],
             'first_name' => $user['first_name'],

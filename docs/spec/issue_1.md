@@ -1,11 +1,6 @@
 # Issue #1 – Project Foundation & Authentication
 
-**Projet :** Juka  
-**Durée :** Jour 1  
-**Priorité :** High  
-**Statut initial :** To Do
-
-## 1. Objectif
+## Goal
 
 Establish the technical foundation of Juka and implement a secure authentication system that allows users to register, log in, log out, and access their personal dashboard.
 
@@ -17,172 +12,7 @@ A user can have either one role or both roles simultaneously.
 
 The application must be responsive, mobile-first, and compatible with the existing Bluehost shared hosting environment.
 
-## 2. Technical Requirements
-
-### Frontend
-- HTML5
-- CSS3
-- Bootstrap 5
-- Vanilla JavaScript
-- Fetch API for asynchronous requests
-- Bootstrap Icons
-
-### Backend
-- PHP 8.3+
-- PDO
-- PHP Sessions
-- JSON REST-style endpoints
-
-### Database
-- MySQL
-- InnoDB
-- utf8mb4
-
-### Hosting
-- Bluehost shared hosting
-- HTTPS enabled
-- Existing MySQL database
-- No Node.js requirement
-- No additional hosting infrastructure
-
-### Development constraints
-- No React.
-- No Vue.
-- No Laravel.
-- No Node.js.
-- No unnecessary dependencies.
-- Use reusable PHP and JavaScript components.
-- Keep frontend and backend responsibilities separate.
-
-## 3. Project Structure
-
-Create the following directory structure:
-
-```text
-juka/
-│
-├── index.php
-├── login.php
-├── register.php
-├── dashboard.php
-├── logout.php
-├── .htaccess
-│
-├── config/
-│   ├── app.php
-│   └── database.php
-│
-├── api/
-│   └── auth/
-│       ├── csrf.php
-│       ├── register.php
-│       ├── login.php
-│       ├── logout.php
-│       ├── forgot-password.php
-│       └── reset-password.php
-│
-├── includes/
-│   ├── bootstrap.php
-│   ├── auth.php
-│   ├── functions.php
-│   └── csrf.php
-│
-├── database/
-│   └── schema.sql
-│
-├── assets/
-│   ├── css/
-│   │   ├── style.css
-│   │   └── auth.css
-│   │
-│   ├── js/
-│   │   ├── app.js
-│   │   ├── auth.js
-│   │   └── api.js
-│   │
-│   └── images/
-│       └── logo.svg
-│
-└── vendor/
-```
-
-The `vendor/` directory is optional initially. If PHPMailer is installed through Composer, it will be located there.
-
-Sensitive configuration and uploaded files should preferably be stored outside the public web root. If Bluehost prevents this arrangement, protect private directories using Apache access rules.
-
-## 4. Database Design
-
-Create the following tables.
-
-### Table: users
-
-Stores account and authentication information.
-
-| Column | Type | Constraints |
-|---|---|---|
-| id | BIGINT UNSIGNED | Primary key, auto increment |
-| first_name | VARCHAR(100) | NOT NULL |
-| last_name | VARCHAR(100) | NOT NULL |
-| email | VARCHAR(190) | NOT NULL, UNIQUE |
-| phone | VARCHAR(30) | NULL |
-| password_hash | VARCHAR(255) | NOT NULL |
-| status | ENUM | active, suspended |
-| email_verified_at | DATETIME | NULL |
-| last_login_at | DATETIME | NULL |
-| created_at | DATETIME | NOT NULL |
-| updated_at | DATETIME | NOT NULL |
-
-### Table: roles
-
-Stores the available application roles.
-
-| Column | Type | Constraints |
-|---|---|---|
-| id | TINYINT UNSIGNED | Primary key |
-| name | VARCHAR(50) | UNIQUE |
-| created_at | DATETIME | NOT NULL |
-
-Initial records:
-- candidate
-- employer
-
-### Table: user_roles
-
-Establishes a many-to-many relationship between users and roles.
-
-| Column | Type | Constraints |
-|---|---|---|
-| user_id | BIGINT UNSIGNED | Foreign key |
-| role_id | TINYINT UNSIGNED | Foreign key |
-| created_at | DATETIME | NOT NULL |
-
-Composite primary key: `(user_id, role_id)`.
-
-### Table: password_reset_tokens
-
-Stores password reset tokens.
-
-| Column | Type | Constraints |
-|---|---|---|
-| id | BIGINT UNSIGNED | Primary key |
-| user_id | BIGINT UNSIGNED | Foreign key |
-| token_hash | VARCHAR(255) | NOT NULL |
-| expires_at | DATETIME | NOT NULL |
-| used_at | DATETIME | NULL |
-| created_at | DATETIME | NOT NULL |
-
-Add indexes on user_id and expires_at.
-
-### Database requirements
-
-- Use InnoDB for all tables.
-- Use utf8mb4_unicode_ci.
-- Enforce foreign keys.
-- Use unique constraints for email addresses and role names.
-- Never store plain-text passwords.
-- Use `password_hash()` and `password_verify()`.
-
-## 5. Authentication Features
+## Authentication Features
 
 ### A. Registration
 
@@ -261,7 +91,7 @@ Required functions:
 
 All protected pages and APIs must verify authentication server-side.
 
-## 6. API Endpoints
+## API Endpoints
 
 All authentication endpoints must return JSON.
 
@@ -373,7 +203,7 @@ Use appropriate HTTP status codes:
 
 Never expose SQL errors, database credentials, stack traces, or sensitive information in API responses.
 
-## 7. Frontend Requirements
+## Frontend Requirements
 
 ### Registration Page
 
@@ -415,7 +245,7 @@ For users with both roles, provide a clear way to switch between candidate and e
 
 Day 1 does not require the complete candidate or employer dashboards. Those belong to subsequent issues.
 
-## 8. UI/UX Requirements
+## UI/UX Requirements
 
 - Mobile-first responsive layout.
 - Bootstrap 5 grid system.
@@ -434,7 +264,7 @@ Suggested visual identity:
 - Accent: Teal or turquoise.
 - Cards: Subtle borders and rounded corners.
 
-## 9. Security Requirements
+## Security Requirements
 
 Implement the following from the beginning:
 
@@ -462,7 +292,7 @@ Configure sessions with:
 
 Use a configurable cookie path appropriate to the installation directory.
 
-## 10. Environment Configuration
+## Environment Configuration
 
 Create config/app.php for:
 - Application name.
@@ -493,7 +323,7 @@ Create a `.gitignore` containing:
 
 Do not commit database passwords or SMTP credentials.
 
-## 11. Acceptance Criteria
+## Acceptance Criteria
 
 The issue is considered complete only when all the following tests pass.
 
@@ -544,7 +374,7 @@ The issue is considered complete only when all the following tests pass.
 - [ ] Used tokens cannot be reused.
 - [ ] Passwords are updated securely.
 
-## 12. Out of Scope
+## Out of Scope
 
 The following features belong to subsequent issues:
 
@@ -559,7 +389,7 @@ The following features belong to subsequent issues:
 - Advanced analytics.
 - Admin dashboard.
 
-## 13. Final Deliverable
+## Final Deliverable
 
 At the end of Day 1, Juka must have:
 
