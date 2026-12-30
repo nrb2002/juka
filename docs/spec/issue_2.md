@@ -47,6 +47,69 @@
    - CV preview and download.
    - Responsive mobile-first design.
 
+### Structure cible
+
+juka/
+│
+├── api/
+│   ├── auth/
+│   │   ├── register.php
+│   │   ├── login.php
+│   │   ├── logout.php
+│   │   └── csrf.php
+│   │
+│   └── candidate/
+│       ├── profile.php
+│       ├── education.php
+│       ├── experience.php
+│       ├── skills.php
+│       ├── languages.php
+│       └── preferences.php
+│
+├── assets/
+│   ├── css/
+│   ├── js/
+│   └── images/
+│
+├── candidate/
+│   ├── profile.php
+│   ├── education.php
+│   ├── experience.php
+│   └── resume.php
+│
+├── config/
+│   ├── app.php
+│   └── database.php
+│
+├── database/
+│   └── schema.sql
+│
+├── includes/
+│   ├── bootstrap.php
+│   ├── functions.php
+│   ├── auth.php
+│   └── csrf.php
+│
+├── index.php
+├── login.php
+├── dashboard.php
+└── README.md
+
+### Rôle des nouveaux fichiers
+
+Fichier	            Fonction
+
+candidate/profile.php	 Informations personnelles et résumé professionnel
+candidate/education.php	Gestion des formations
+candidate/experience.php	Gestion des expériences
+candidate/resume.php	Aperçu et téléchargement du CV PDF
+api/candidate/profile.php	Enregistrer et récupérer le profil
+api/candidate/education.php	Ajouter, modifier et supprimer les formations
+api/candidate/experience.php	Gérer les expériences
+api/candidate/skills.php	Gérer les compétences
+api/candidate/languages.php	Gérer les langues
+api/candidate/preferences.php	Gérer les préférences professionnelles
+
 ### Acceptance Criteria
 
 - A candidate can create and update their profile.
