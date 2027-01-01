@@ -107,7 +107,7 @@ $isAuthenticated = isLoggedIn();
 
                 <div class="d-flex flex-wrap gap-3">
 
-                    <a href="<?= e(appUrl('register.php')) ?>"
+                    <a href="<?= e(appUrl('/jobs')) ?>"
                        class="btn btn-primary btn-lg">
                         Voir les dernières offres d'emploi
                     </a>
