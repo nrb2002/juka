@@ -128,9 +128,10 @@ $jobId = filter_input(INPUT_GET, 'job_id', FILTER_VALIDATE_INT);
                             <option value="">Sélectionner</option>
                             <option value="Full-time">Temps plein</option>
                             <option value="Part-time">Temps partiel</option>
-                            <option value="Contract">Contrat</option>
+                            <option value="Temporary">CDD</option>
+                            <option value="Permanent">CDI</option>
                             <option value="Internship">Stage</option>
-                            <option value="Temporary">Temporaire</option>
+                            
                         </select>
                     </div>
 

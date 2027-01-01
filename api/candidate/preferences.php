@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../../includes/bootstrap.php';
+require_once __DIR__ . '/../../includes/matching-queue.php';
 
 requireRole('candidate');
 
@@ -26,6 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             'success' => true,
             'preferences' => $stmt->fetch() ?: null
         ]);
+
     } catch (PDOException $e) {
         error_log('Preferences GET error: ' . $e->getMessage());
 
@@ -135,10 +137,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'preferred_contract_type' => $preferredContractType
         ]);
 
+        // Queue matching recalculation after successful update.
+        try {
+            enqueueCandidateMatching($pdo, (int) $userId);
+        } catch (Throwable $queueError) {
+            error_log(
+                'Candidate preferences matching queue error: ' .
+                $queueError->getMessage()
+            );
+        }
+
         jsonResponse([
             'success' => true,
             'message' => 'Vos préférences ont été enregistrées avec succès.'
         ]);
+
     } catch (PDOException $e) {
         error_log('Preferences POST error: ' . $e->getMessage());
 

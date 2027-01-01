@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../../includes/bootstrap.php';
+require_once __DIR__ . '/../../includes/matching-queue.php';
 
 requireRole('candidate');
 
@@ -35,6 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             'success' => true,
             'skills' => $skills
         ]);
+
     } catch (PDOException $e) {
         error_log('Skills GET error: ' . $e->getMessage());
 
@@ -101,10 +103,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ], 404);
             }
 
+            // Queue matching recalculation after deletion.
+            try {
+                enqueueCandidateMatching($pdo, (int) $userId);
+            } catch (Throwable $queueError) {
+                error_log(
+                    'Skills DELETE matching queue error: ' .
+                    $queueError->getMessage()
+                );
+            }
+
             jsonResponse([
                 'success' => true,
                 'message' => 'Compétence supprimée avec succès.'
             ]);
+
         } catch (PDOException $e) {
             error_log('Skills DELETE error: ' . $e->getMessage());
 
@@ -216,6 +229,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
+            // Queue matching recalculation after update.
+            try {
+                enqueueCandidateMatching($pdo, (int) $userId);
+            } catch (Throwable $queueError) {
+                error_log(
+                    'Skills UPDATE matching queue error: ' .
+                    $queueError->getMessage()
+                );
+            }
+
             jsonResponse([
                 'success' => true,
                 'message' => 'Compétence modifiée avec succès.'
@@ -246,11 +269,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'proficiency' => $proficiency
         ]);
 
+        // Queue matching recalculation after insertion.
+        try {
+            enqueueCandidateMatching($pdo, (int) $userId);
+        } catch (Throwable $queueError) {
+            error_log(
+                'Skills INSERT matching queue error: ' .
+                $queueError->getMessage()
+            );
+        }
+
         jsonResponse([
             'success' => true,
             'message' => 'Compétence ajoutée avec succès.',
             'skill_id' => (int) $pdo->lastInsertId()
         ]);
+
     } catch (PDOException $e) {
 
         error_log('Skills POST error: ' . $e->getMessage());

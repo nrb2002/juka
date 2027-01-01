@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../../includes/bootstrap.php';
+require_once __DIR__ . '/../../includes/matching-queue.php';
 
 requireRole('candidate');
 
@@ -21,8 +22,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             'success' => true,
             'languages' => $stmt->fetchAll()
         ]);
+
     } catch (PDOException $e) {
         error_log('Languages GET error: ' . $e->getMessage());
+
         jsonResponse([
             'success' => false,
             'message' => 'Impossible de récupérer les langues.'
@@ -41,6 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $action = $_POST['action'] ?? '';
 
+    // DELETE
     if ($action === 'delete') {
         $languageId = filter_var(
             $_POST['language_id'] ?? null,
@@ -72,12 +76,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ], 404);
             }
 
+            // Queue matching recalculation after deletion.
+            try {
+                enqueueCandidateMatching($pdo, (int) $userId);
+            } catch (Throwable $queueError) {
+                error_log(
+                    'Languages DELETE matching queue error: ' .
+                    $queueError->getMessage()
+                );
+            }
+
             jsonResponse([
                 'success' => true,
                 'message' => 'Langue supprimée avec succès.'
             ]);
+
         } catch (PDOException $e) {
             error_log('Languages DELETE error: ' . $e->getMessage());
+
             jsonResponse([
                 'success' => false,
                 'message' => 'Impossible de supprimer cette langue.'
@@ -85,6 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    // CREATE / UPDATE
     $languageId = null;
 
     if (!empty($_POST['language_id'])) {
@@ -146,6 +163,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 SELECT id FROM candidate_languages
                 WHERE id = :id AND user_id = :user_id
             ");
+
             $check->execute([
                 'id' => $languageId,
                 'user_id' => $userId
@@ -156,6 +174,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'success' => false,
                     'message' => 'Langue introuvable.'
                 ], 404);
+            }
+
+            // Queue matching recalculation after update.
+            try {
+                enqueueCandidateMatching($pdo, (int) $userId);
+            } catch (Throwable $queueError) {
+                error_log(
+                    'Languages UPDATE matching queue error: ' .
+                    $queueError->getMessage()
+                );
             }
 
             jsonResponse([
@@ -177,11 +205,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'proficiency' => $proficiency
         ]);
 
+        // Queue matching recalculation after insertion.
+        try {
+            enqueueCandidateMatching($pdo, (int) $userId);
+        } catch (Throwable $queueError) {
+            error_log(
+                'Languages INSERT matching queue error: ' .
+                $queueError->getMessage()
+            );
+        }
+
         jsonResponse([
             'success' => true,
             'message' => 'Langue ajoutée avec succès.',
             'language_id' => (int) $pdo->lastInsertId()
         ]);
+
     } catch (PDOException $e) {
         error_log('Languages POST error: ' . $e->getMessage());
 

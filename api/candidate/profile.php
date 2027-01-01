@@ -1,6 +1,8 @@
+
 <?php
 
 require_once __DIR__ . '/../../includes/bootstrap.php';
+require_once __DIR__ . '/../../includes/matching-queue.php';
 
 // Only authenticated candidates can access this endpoint.
 requireRole('candidate');
@@ -79,10 +81,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $province = trim($_POST['province'] ?? '');
     $city = trim($_POST['city'] ?? '');
     $summary = trim($_POST['professional_summary'] ?? '');
+
     $yearsExperience = filter_var(
         $_POST['years_experience'] ?? 0,
         FILTER_VALIDATE_INT
     );
+
     $availability = trim($_POST['availability'] ?? '');
 
     if ($yearsExperience === false || $yearsExperience < 0 || $yearsExperience > 60) {
@@ -92,11 +96,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ], 422);
     }
 
-    if (mb_strlen($professionalTitle) > 150 ||
+    if (
+        mb_strlen($professionalTitle) > 150 ||
         mb_strlen($province) > 100 ||
         mb_strlen($city) > 100 ||
-        mb_strlen($availability) > 50) {
-
+        mb_strlen($availability) > 50
+    ) {
         jsonResponse([
             'success' => false,
             'message' => 'Certaines informations dépassent la longueur autorisée.'
@@ -140,6 +145,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'years_experience' => $yearsExperience,
             'availability' => $availability ?: null
         ]);
+
+        // Queue a matching recalculation after a successful profile update.
+        try {
+            enqueueCandidateMatching($pdo, (int) $userId);
+        } catch (Throwable $queueError) {
+            error_log(
+                'Candidate matching queue error: ' . $queueError->getMessage()
+            );
+        }
 
         jsonResponse([
             'success' => true,

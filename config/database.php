@@ -1,9 +1,9 @@
 <?php
 
 $host = 'localhost';
-$dbname = 'szxxwcmy_juka_db';
-$username = 'szxxwcmy_juka_admin';
-$password = 'Mubikayi2026';
+$dbname = 'DBNAME';
+$username = 'DB_USERNAME';
+$password = 'DB_PASSWORD';
 
 try {
     $pdo = new PDO(

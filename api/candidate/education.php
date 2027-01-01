@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../../includes/bootstrap.php';
+require_once __DIR__ . '/../../includes/matching-queue.php';
 
 requireRole('candidate');
 
@@ -83,6 +84,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'success' => false,
                     'message' => 'Formation introuvable.'
                 ], 404);
+            }
+
+            // Queue matching recalculation after deletion.
+            try {
+                enqueueCandidateMatching($pdo, (int) $userId);
+            } catch (Throwable $queueError) {
+                error_log(
+                    'Education DELETE matching queue error: ' .
+                    $queueError->getMessage()
+                );
             }
 
             jsonResponse([
@@ -219,6 +230,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
+            // Queue matching recalculation after update.
+            try {
+                enqueueCandidateMatching($pdo, (int) $userId);
+            } catch (Throwable $queueError) {
+                error_log(
+                    'Education UPDATE matching queue error: ' .
+                    $queueError->getMessage()
+                );
+            }
+
             jsonResponse([
                 'success' => true,
                 'message' => 'Formation mise à jour.'
@@ -255,6 +276,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'end_date' => $endDate !== '' ? $endDate : null,
                 'description' => $description
             ]);
+
+            // Queue matching recalculation after insertion.
+            try {
+                enqueueCandidateMatching($pdo, (int) $userId);
+            } catch (Throwable $queueError) {
+                error_log(
+                    'Education INSERT matching queue error: ' .
+                    $queueError->getMessage()
+                );
+            }
 
             jsonResponse([
                 'success' => true,

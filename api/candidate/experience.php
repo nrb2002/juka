@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../../includes/bootstrap.php';
+require_once __DIR__ . '/../../includes/matching-queue.php';
 
 requireRole('candidate');
 
@@ -90,6 +91,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'success' => false,
                     'message' => 'Expérience introuvable.'
                 ], 404);
+            }
+
+            // Queue matching recalculation after deletion.
+            try {
+                enqueueCandidateMatching($pdo, (int) $userId);
+            } catch (Throwable $queueError) {
+                error_log(
+                    'Experience DELETE matching queue error: ' .
+                    $queueError->getMessage()
+                );
             }
 
             jsonResponse([
@@ -248,6 +259,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
+            // Queue matching recalculation after update.
+            try {
+                enqueueCandidateMatching($pdo, (int) $userId);
+            } catch (Throwable $queueError) {
+                error_log(
+                    'Experience UPDATE matching queue error: ' .
+                    $queueError->getMessage()
+                );
+            }
+
             jsonResponse([
                 'success' => true,
                 'message' => 'Expérience mise à jour avec succès.'
@@ -287,6 +308,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'is_current' => $isCurrent,
                 'description' => $description
             ]);
+
+            // Queue matching recalculation after insertion.
+            try {
+                enqueueCandidateMatching($pdo, (int) $userId);
+            } catch (Throwable $queueError) {
+                error_log(
+                    'Experience INSERT matching queue error: ' .
+                    $queueError->getMessage()
+                );
+            }
 
             jsonResponse([
                 'success' => true,
