@@ -22,6 +22,7 @@ class ComposerStaticInitd097506bc0a91789ab1d16f60ca9310b
         'P' =>
         array (
             'PhpOffice\\PhpWord\\' => 18,
+            'PHPMailer\\PHPMailer\\' => 20,
         ),
         'M' =>
         array (
@@ -57,6 +58,10 @@ class ComposerStaticInitd097506bc0a91789ab1d16f60ca9310b
         'PhpOffice\\PhpWord\\' =>
         array (
             0 => __DIR__ . '/..' . '/phpoffice/phpword/src/PhpWord',
+        ),
+        'PHPMailer\\PHPMailer\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/phpmailer/phpmailer/src',
         ),
         'Masterminds\\' =>
         array (

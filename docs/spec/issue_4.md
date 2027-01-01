@@ -112,6 +112,77 @@ Implement logging and retry handling for failed email deliveries.
 - Private CV files must not be publicly accessible through predictable URLs.
 - Validate permissions on the server for every request.
 
+## 9. Architecture fonctionnelle
+
+Le système comportera quatre grandes parties :
+
+### Profils des candidats
+
+Compétences, expérience, formation, langues et localisation
+
+### Moteur de matching
+
+Comparaison des profils et des offres publiées
+
+#### Candidats
+
+Offres compatibles et notifications
+
+
+#### Employeurs
+
+Candidats compatibles et CV autorisés
+
+
+
+### Service de notification email
+
+Envoi, journalisation et nouvelles tentatives
+
+
+## 10. 2. Algorithme de compatibilité
+Nous conserverons exactement les pondérations de ton Issue.
+Critère	Pondération
+Compétences	40 %
+Expérience professionnelle	20 %
+Formation	15 %
+Domaine professionnel	15 %
+Langues	5 %
+Localisation	5 %
+Total	100 %
+Méthode de calcul proposée
+Chaque critère reçoit une note de 0 à 100.
+
+Le score final est :
+\[
+S = \frac{\sum (N_i \times P_i)}{\sum P_i}
+\]
+
+Où :
+- \(N_i\) représente la note du critère.
+- \(P_i\) représente sa pondération.
+Règle importante concernant les informations manquantes :
+- Si une offre exige une compétence et que le candidat ne l'a pas renseignée, cette compétence ne sera pas considérée comme acquise.
+- Si le candidat n'a pas renseigné son expérience, il ne recevra pas automatiquement les points d'expérience.
+- Si une offre ne précise aucune exigence pour un critère, ce critère sera exclu du calcul et les autres pondérations seront normalisées.
+- Une information manquante ne sera jamais assimilée à une correspondance positive.
+Exemple de calcul
+78,5 %
+Exemple illustratif de compatibilité
+- Compétences: 40%
+- Expérience: 20%
+- Formation: 15%
+- Domaine professionnel: 15%
+- Langues: 5%
+- Localisation: 5%
+
+Les chiffres sont uniquement un exemple de présentation du calcul.
+
+Seuil de notification : 60 %
+- Score inférieur à 60 % : aucune notification automatique.
+- Score égal ou supérieur à 60 % : correspondance qualifiée.
+- Les scores seront enregistrés en base de données pour éviter de recalculer inutilement les mêmes correspondances.
+
 ## Acceptance Criteria
 
 - The matching algorithm produces reproducible scores.
