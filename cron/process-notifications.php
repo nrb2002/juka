@@ -4,8 +4,7 @@
  * Juka - Process Job Match Email Notifications
  *
  * Run this script using a Bluehost Cron Job.
- *
- * Example frequency: every 5 minutes.
+ * Recommended frequency: every 5 minutes.
  */
 
 require_once __DIR__ . '/../includes/bootstrap.php';
@@ -27,7 +26,7 @@ $skipped = 0;
 $batchSize = 50;
 
 /**
- * Recover notifications that remained in processing
+ * Recover notifications left in processing
  * after an interrupted execution.
  */
 try {
@@ -107,12 +106,10 @@ foreach ($notifications as $notification) {
 
     try {
 
-        // The link opens the Juka dashboard.
-        // The job detail destination can be updated
-        // when the candidate job-details page is finalized.
+        // Open the actual candidate job details page.
         $jobUrl = 'https://congoempire.org'
             . rtrim(BASE_URL, '/')
-            . '/dashboard.php?job_id='
+            . '/candidate/job.php?job_id='
             . $jobId;
 
         $result = processJobMatchNotification(
