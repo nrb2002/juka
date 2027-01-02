@@ -1,0 +1,141 @@
+/* =========================================
+   JUKA DASHBOARD
+   ========================================= */
+
+:root {
+    --dashboard-sidebar-width: 270px;
+
+    --dashboard-bg: #F3FAFE;
+    --dashboard-surface: #FFFFFF;
+    --dashboard-text: #243B53;
+    --dashboard-muted: #718096;
+    --dashboard-border: #DCEEF7;
+
+    --dashboard-primary: #078ACB;
+    --dashboard-primary-dark: #07558F;
+    --dashboard-gold: #F5B51B;
+
+    --dashboard-shadow: 0 8px 25px rgba(7, 85, 143, 0.08);
+}
+
+/* =========================================
+   DARK THEME
+   ========================================= */
+
+[data-theme="dark"] {
+    --dashboard-bg: #111827;
+    --dashboard-surface: #1F2937;
+    --dashboard-text: #F3F4F6;
+    --dashboard-muted: #AAB6C5;
+    --dashboard-border: #374151;
+
+    --dashboard-primary: #42C8F5;
+    --dashboard-primary-dark: #078ACB;
+
+    --dashboard-shadow: 0 8px 25px rgba(0, 0, 0, 0.20);
+}
+
+/* =========================================
+   GLOBAL
+   ========================================= */
+
+body {
+    margin: 0;
+    background: var(--dashboard-bg);
+    color: var(--dashboard-text);
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.dashboard-main {
+    min-height: 100vh;
+    margin-left: var(--dashboard-sidebar-width);
+    padding: 30px 35px;
+}
+
+.dashboard-main .text-muted {
+    color: var(--dashboard-muted) !important;
+}
+
+/* =========================================
+   SIDEBAR
+   ========================================= */
+
+.juka-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--dashboard-sidebar-width);
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--dashboard-surface);
+    border-right: 1px solid var(--dashboard-border);
+
+    z-index: 1050;
+
+    transition: transform 0.3s ease, background 0.25s ease;
+}
+
+.sidebar-brand {
+    padding: 25px 24px;
+    border-bottom: 3px solid var(--dashboard-gold);
+}
+
+.sidebar-brand img {
+    max-width: 105px;
+    height: auto;
+}
+
+.sidebar-content {
+    flex: 1;
+    padding: 24px 15px;
+    overflow-y: auto;
+}
+
+.sidebar-section-title {
+    color: var(--dashboard-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    padding: 0 12px;
+    margin: 20px 0 10px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 12px 14px;
+    margin-bottom: 5px;
+
+    color: var(--dashboard-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+
+    border-radius: 10px;
+
+    transition: all 0.2s ease;
+}
+
+.sidebar-link i {
+    font-size: 18px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: rgba(7, 138, 203, 0.10);
+    color: var(--dashboard-primary);
+}
+
+/* =========================================
+   SIDEBAR FOOTER
+   ========================================= */
+
+.sidebar-footer {
+    padding: 18px 15px
