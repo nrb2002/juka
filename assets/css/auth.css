@@ -1,0 +1,337 @@
+
+/* =====================================================
+   JUKA — AUTHENTICATION STYLES
+   Login and Registration
+===================================================== */
+
+/* -----------------------------------------------------
+   1. AUTHENTICATION PAGE
+----------------------------------------------------- */
+
+.auth-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(66, 200, 245, 0.12),
+            transparent 30%
+        ),
+        linear-gradient(145deg, #F3FAFE 0%, #FFFFFF 55%, #F3FAFE 100%);
+}
+
+/* -----------------------------------------------------
+   2. AUTH NAVIGATION
+----------------------------------------------------- */
+
+.auth-navbar {
+    width: 100%;
+    padding: 20px 0;
+}
+
+.auth-navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* -----------------------------------------------------
+   3. AUTH MAIN CONTAINER
+----------------------------------------------------- */
+
+.auth-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 16px 60px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+}
+
+.auth-container.auth-container-wide {
+    max-width: 560px;
+}
+
+/* -----------------------------------------------------
+   4. AUTH CARD
+----------------------------------------------------- */
+
+.auth-card {
+    padding: 40px;
+    background: var(--juka-white);
+    border: 1px solid var(--juka-border);
+    border-radius: 22px;
+    box-shadow: 0 18px 55px rgba(7, 85, 143, 0.09);
+}
+
+.auth-card-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-card-header h1 {
+    font-size: clamp(1.65rem, 4vw, 2rem);
+    margin-bottom: 10px;
+    letter-spacing: -0.7px;
+}
+
+.auth-card-header p {
+    color: var(--juka-muted);
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+.auth-icon {
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--juka-primary);
+    background: rgba(66, 200, 245, 0.15);
+    border-radius: 18px;
+    font-size: 27px;
+}
+
+/* -----------------------------------------------------
+   5. FORM ELEMENTS
+----------------------------------------------------- */
+
+.auth-form .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-form .form-label {
+    font-size: 0.9rem;
+}
+
+.auth-form .form-control {
+    min-height: 50px;
+}
+
+.auth-form .form-text {
+    color: var(--juka-muted);
+    font-size: 0.8rem;
+}
+
+.auth-form .btn-submit {
+    width: 100%;
+    min-height: 51px;
+    margin-top: 8px;
+    font-size: 1rem;
+}
+
+/* -----------------------------------------------------
+   6. PASSWORD VISIBILITY
+----------------------------------------------------- */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper .form-control {
+    padding-right: 52px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    color: var(--juka-muted);
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: var(--juka-primary);
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid var(--juka-sky);
+}
+
+/* -----------------------------------------------------
+   7. ROLE SELECTION
+----------------------------------------------------- */
+
+.role-selection {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.role-option {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 90px;
+    padding: 15px;
+    background: var(--juka-light);
+    border: 1px solid var(--juka-border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.role-option:hover {
+    border-color: var(--juka-sky);
+}
+
+.role-option:has(input:checked) {
+    background: rgba(66, 200, 245, 0.09);
+    border-color: var(--juka-primary);
+    box-shadow: 0 0 0 2px rgba(7, 138, 203, 0.08);
+}
+
+.role-option input {
+    margin-top: 4px;
+    accent-color: var(--juka-primary);
+}
+
+.role-option-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.role-option-content strong {
+    color: var(--juka-dark);
+    font-size: 0.9rem;
+}
+
+.role-option-content small {
+    color: var(--juka-muted);
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+/* -----------------------------------------------------
+   8. AUTH LINKS
+----------------------------------------------------- */
+
+.auth-links {
+    margin-top: 22px;
+    text-align: center;
+    color: var(--juka-muted);
+    font-size: 0.9rem;
+}
+
+.auth-links a {
+    color: var(--juka-primary);
+    font-weight: 700;
+}
+
+.auth-links a:hover {
+    color: var(--juka-dark);
+}
+
+.auth-forgot-link {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* -----------------------------------------------------
+   9. AUTH FOOTER
+----------------------------------------------------- */
+
+.auth-footer {
+    padding: 20px 16px;
+    text-align: center;
+    color: var(--juka-muted);
+    font-size: 0.8rem;
+}
+
+.auth-footer p {
+    margin: 0;
+}
+
+/* -----------------------------------------------------
+   10. ALERTS AND VALIDATION
+----------------------------------------------------- */
+
+.auth-message {
+    display: none;
+    margin-bottom: 20px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+.auth-message.show {
+    display: block;
+}
+
+.auth-message.error {
+    color: #9B2525;
+    background: #FFF0F0;
+    border: 1px solid #F5CACA;
+}
+
+.auth-message.success {
+    color: #176B42;
+    background: #EAF8F0;
+    border: 1px solid #BDE8CF;
+}
+
+.auth-form .is-invalid {
+    border-color: #DC3545;
+}
+
+.auth-form .invalid-feedback {
+    font-size: 0.8rem;
+}
+
+/* -----------------------------------------------------
+   11. RESPONSIVE
+----------------------------------------------------- */
+
+@media (max-width: 576px) {
+    .auth-navbar {
+        padding: 15px 0;
+    }
+
+    .auth-main {
+        padding: 20px 14px 35px;
+        align-items: flex-start;
+    }
+
+    .auth-card {
+        padding: 28px 21px;
+        border-radius: 17px;
+    }
+
+    .auth-card-header {
+        margin-bottom: 25px;
+    }
+
+    .role-selection {
+        grid-template-columns: 1fr;
+    }
+
+    .role-option {
+        min-height: 75px;
+    }
+}
