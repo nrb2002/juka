@@ -1,3 +1,4 @@
+
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('registerForm');
 
@@ -7,44 +8,75 @@ document.addEventListener('DOMContentLoaded', () => {
     const submitButton = document.getElementById('registerButton');
     const csrfInput = document.getElementById('csrfToken');
 
-    const csrfUrl = '/juka/api/auth/csrf.php';
-    const registerUrl = '/juka/api/auth/register.php';
+    const baseUrl = (window.JUKA_BASE_URL || '/juka').replace(/\/$/, '');
 
-    // Display feedback messages.
-    function showMessage(message, type = 'danger') {
+    const csrfUrl = `${baseUrl}/api/auth/csrf.php`;
+    const registerUrl = `${baseUrl}/api/auth/register.php`;
+    const dashboardUrl = `${baseUrl}/dashboard.php`;
+
+    const originalButtonText = submitButton.textContent.trim();
+
+    /* =====================================
+       FEEDBACK MESSAGES
+    ===================================== */
+
+    function showMessage(message, type = 'error') {
+        if (!messageBox) return;
+
         messageBox.textContent = message;
-        messageBox.className = `alert alert-${type}`;
+        messageBox.className = `auth-message show ${type}`;
+        messageBox.setAttribute('role', 'alert');
+        messageBox.setAttribute('aria-live', 'polite');
     }
 
     function hideMessage() {
+        if (!messageBox) return;
+
         messageBox.textContent = '';
-        messageBox.className = 'alert d-none';
+        messageBox.className = 'auth-message';
     }
 
-    // Retrieve the CSRF token.
+    /* =====================================
+       CSRF SECURITY
+    ===================================== */
+
     async function loadCsrfToken() {
         try {
             const response = await fetch(csrfUrl, {
                 method: 'GET',
                 credentials: 'same-origin',
-                cache: 'no-store'
+                cache: 'no-store',
+                headers: {
+                    'Accept': 'application/json'
+                }
             });
 
             const data = await response.json();
 
             if (!response.ok || !data.success || !data.csrf_token) {
-                throw new Error('Impossible de sécuriser le formulaire.');
+                throw new Error(
+                    data.message || 'Impossible de sécuriser le formulaire.'
+                );
             }
 
             csrfInput.value = data.csrf_token;
+            submitButton.disabled = false;
+
+            return true;
 
         } catch (error) {
-            showMessage(error.message);
+            showMessage(error.message || 'Erreur de sécurité. Réessayez.');
+
             submitButton.disabled = true;
+
+            return false;
         }
     }
 
-    // Show/hide password.
+    /* =====================================
+       PASSWORD VISIBILITY
+    ===================================== */
+
     document.querySelectorAll('[data-toggle-password]').forEach(button => {
         button.addEventListener('click', () => {
             const inputId = button.dataset.togglePassword;
@@ -53,6 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!input) return;
 
             const isPassword = input.type === 'password';
+
             input.type = isPassword ? 'text' : 'password';
 
             const icon = button.querySelector('i');
@@ -62,42 +95,71 @@ document.addEventListener('DOMContentLoaded', () => {
                     ? 'bi bi-eye-slash'
                     : 'bi bi-eye';
             }
+
+            button.setAttribute('aria-pressed', String(isPassword));
+            button.setAttribute(
+                'aria-label',
+                isPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
+            );
         });
     });
 
-    // Submit registration form.
-    form.addEventListener('submit', async event => {
-        event.preventDefault();
-        hideMessage();
+    /* =====================================
+       FORM VALIDATION
+    ===================================== */
 
-        if (!form.reportValidity()) return;
+    function validateForm() {
+        if (!form.reportValidity()) {
+            return false;
+        }
 
         const password = document.getElementById('password').value;
         const confirmation = document.getElementById('passwordConfirmation').value;
 
         if (password.length < 10) {
             showMessage('Le mot de passe doit contenir au moins 10 caractères.');
-            return;
+            return false;
         }
 
         if (password !== confirmation) {
             showMessage('Les mots de passe ne correspondent pas.');
-            return;
+            return false;
         }
 
-        const selectedRoles = Array.from(
-            form.querySelectorAll('input[name="roles"]:checked')
-        ).map(input => input.value);
+        const selectedRoles = form.querySelectorAll(
+            'input[name="roles"]:checked'
+        );
 
         if (selectedRoles.length === 0) {
             showMessage('Veuillez sélectionner au moins un type de compte.');
-            return;
+            return false;
         }
 
         if (!csrfInput.value) {
             showMessage('Jeton de sécurité manquant. Actualisez la page.');
-            return;
+            return false;
         }
+
+        return true;
+    }
+
+    /* =====================================
+       REGISTRATION SUBMISSION
+    ===================================== */
+
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+
+        hideMessage();
+
+        if (!validateForm()) return;
+
+        const password = document.getElementById('password').value;
+        const confirmation = document.getElementById('passwordConfirmation').value;
+
+        const selectedRoles = Array.from(
+            form.querySelectorAll('input[name="roles"]:checked')
+        ).map(input => input.value);
 
         const formData = {
             first_name: document.getElementById('firstName').value.trim(),
@@ -112,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         submitButton.disabled = true;
         submitButton.innerHTML =
-            '<span class="spinner-border spinner-border-sm me-2"></span>Création du compte...';
+            '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Création du compte...';
 
         try {
             const response = await fetch(registerUrl, {
@@ -125,27 +187,41 @@ document.addEventListener('DOMContentLoaded', () => {
                 body: JSON.stringify(formData)
             });
 
-            const data = await response.json();
+            let data;
 
-            if (!response.ok || !data.success) {
-                throw new Error(data.message || 'Une erreur est survenue.');
+            try {
+                data = await response.json();
+            } catch {
+                throw new Error('Le serveur a renvoyé une réponse invalide.');
             }
 
-            showMessage(data.message, 'success');
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || 'Impossible de créer votre compte.'
+                );
+            }
 
-            // Navigate to the dashboard after successful registration.
-            window.location.href = data.redirect || '/juka/dashboard.php';
+            showMessage(
+                data.message || 'Votre compte a été créé avec succès.',
+                'success'
+            );
+
+            window.location.href = data.redirect || dashboardUrl;
 
         } catch (error) {
-            showMessage(error.message);
-            submitButton.disabled = false;
-            submitButton.textContent = 'Créer mon compte';
+            showMessage(
+                error.message || 'Une erreur inattendue est survenue.'
+            );
 
-            // Refresh CSRF token if necessary.
+            submitButton.textContent = originalButtonText;
+
             await loadCsrfToken();
         }
     });
 
-    // Initialize form security.
+    /* =====================================
+       INITIALIZATION
+    ===================================== */
+
     loadCsrfToken();
 });
