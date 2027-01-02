@@ -19,14 +19,14 @@ return [
     'port' => 465,
 
     // SMTP account
-    'username' => 'juka-info@congoempire.org',
-    'password' => 'Je suis Juka',
+    'username' => 'FTP_USERNAME',
+    'password' => 'FTP_PASSWORD',
 
     // Encryption: tls or ssl
     'encryption' => 'ssl',
 
     // Sender identity
-    'from_email' => 'juka-info@congoempire.org',
+    'from_email' => 'juka-jobs@congoempire.org',
     'from_name' => 'Juka App',
 
 ];
