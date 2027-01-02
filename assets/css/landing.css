@@ -1,0 +1,1227 @@
+
+/* =========================================================
+   JUKA - PUBLIC LANDING PAGE
+   Modern professional recruitment platform
+========================================================= */
+
+/* ---------------------------------------------------------
+   1. DESIGN TOKENS
+--------------------------------------------------------- */
+
+.landing-page {
+    --landing-primary: #078ACB;
+    --landing-primary-dark: #07558F;
+    --landing-sky: #42C8F5;
+    --landing-gold: #F5B51B;
+
+    --landing-bg: #F3FAFE;
+    --landing-white: #FFFFFF;
+    --landing-text: #243B53;
+    --landing-muted: #718096;
+    --landing-border: #DCEEF7;
+
+    --landing-radius: 22px;
+    --landing-shadow: 0 15px 45px rgba(7, 85, 143, 0.08);
+    --landing-shadow-hover: 0 22px 55px rgba(7, 85, 143, 0.13);
+
+    font-family: 'DM Sans', sans-serif;
+    color: var(--landing-text);
+    background: var(--landing-white);
+    overflow-x: hidden;
+}
+
+.landing-page h1,
+.landing-page h2,
+.landing-page h3,
+.landing-page h4,
+.landing-page h5 {
+    font-family: 'Manrope', sans-serif;
+    letter-spacing: -0.035em;
+}
+
+.landing-page a {
+    text-decoration: none;
+}
+
+.landing-page section {
+    scroll-margin-top: 90px;
+}
+
+
+/* ---------------------------------------------------------
+   2. BUTTONS
+--------------------------------------------------------- */
+
+.btn-juka-primary {
+    background: linear-gradient(
+        135deg,
+        var(--landing-primary),
+        var(--landing-primary-dark)
+    );
+    border: 1px solid transparent;
+    color: #FFFFFF;
+    border-radius: 11px;
+    padding: 12px 23px;
+    font-weight: 700;
+    box-shadow: 0 7px 18px rgba(7, 138, 203, 0.18);
+    transition: all 0.25s ease;
+}
+
+.btn-juka-primary:hover,
+.btn-juka-primary:focus {
+    background: linear-gradient(
+        135deg,
+        var(--landing-primary-dark),
+        #063F6C
+    );
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(7, 85, 143, 0.23);
+}
+
+.btn-juka-outline {
+    background: transparent;
+    border: 1px solid var(--landing-border);
+    color: var(--landing-primary-dark);
+    border-radius: 11px;
+    padding: 11px 21px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.btn-juka-outline:hover {
+    background: var(--landing-bg);
+    border-color: var(--landing-primary);
+    color: var(--landing-primary-dark);
+}
+
+
+/* ---------------------------------------------------------
+   3. NAVIGATION
+--------------------------------------------------------- */
+
+.landing-navbar {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(220, 238, 247, 0.85);
+    padding: 13px 0;
+    z-index: 1030;
+}
+
+.landing-navbar .juka-logo {
+    width: 145px;
+    height: auto;
+    object-fit: contain;
+}
+
+.landing-nav-links {
+    gap: 9px;
+}
+
+.landing-nav-links .nav-link {
+    color: #52677D;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 10px 13px !important;
+    transition: color 0.2s ease;
+}
+
+.landing-nav-links .nav-link:hover {
+    color: var(--landing-primary);
+}
+
+.landing-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.landing-navbar .navbar-toggler {
+    border: 1px solid var(--landing-border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    box-shadow: none;
+}
+
+
+/* ---------------------------------------------------------
+   4. HERO SECTION
+--------------------------------------------------------- */
+
+.landing-hero {
+    position: relative;
+    padding: 105px 0 110px;
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(66, 200, 245, 0.13),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 5% 90%,
+            rgba(7, 138, 203, 0.07),
+            transparent 30%
+        ),
+        linear-gradient(135deg, #F8FCFF 0%, #EFF9FE 100%);
+    overflow: hidden;
+}
+
+.landing-hero .container {
+    z-index: 2;
+}
+
+.hero-decoration {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-decoration-one {
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(7, 138, 203, 0.08);
+    top: -170px;
+    right: -100px;
+}
+
+.hero-decoration-two {
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(245, 181, 27, 0.15);
+    bottom: -120px;
+    left: -80px;
+}
+
+.hero-content {
+    max-width: 610px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #E5F5FC;
+    color: var(--landing-primary-dark);
+    border: 1px solid #D1EDF9;
+    padding: 9px 15px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin-bottom: 27px;
+}
+
+.hero-eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--landing-sky);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(66, 200, 245, 0.15);
+}
+
+.hero-title {
+    color: var(--landing-text);
+    font-size: clamp(2.7rem, 5vw, 4.45rem);
+    line-height: 1.13;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.hero-title span {
+    display: block;
+    color: var(--landing-primary);
+}
+
+.hero-description {
+    color: var(--landing-muted);
+    font-size: 1.13rem;
+    line-height: 1.85;
+    max-width: 540px;
+    margin-bottom: 33px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+}
+
+.hero-actions .btn {
+    padding: 15px 25px;
+}
+
+.hero-secondary-link {
+    color: var(--landing-primary-dark);
+    font-size: 0.92rem;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+.hero-secondary-link:hover {
+    color: var(--landing-primary);
+}
+
+.hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 38px;
+}
+
+.hero-trust-icon {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #16875C;
+    background: #E7F7EF;
+    border-radius: 11px;
+    font-size: 1.15rem;
+}
+
+.hero-trust p {
+    color: var(--landing-muted);
+    font-size: 0.86rem;
+    margin: 0;
+}
+
+
+/* ---------------------------------------------------------
+   5. HERO VISUAL CARD
+--------------------------------------------------------- */
+
+.hero-visual {
+    position: relative;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+}
+
+.hero-visual-glow {
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    background: rgba(66, 200, 245, 0.13);
+    border-radius: 50%;
+    filter: blur(45px);
+}
+
+.career-card {
+    position: relative;
+    width: 100%;
+    max-width: 475px;
+    background: #FFFFFF;
+    border: 1px solid rgba(220, 238, 247, 0.95);
+    border-radius: 25px;
+    padding: 29px;
+    box-shadow: 0 25px 75px rgba(7, 85, 143, 0.13);
+    z-index: 2;
+}
+
+.career-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.career-card-label {
+    display: block;
+    color: var(--landing-primary);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    margin-bottom: 9px;
+}
+
+.career-card-top h4 {
+    font-size: 1.32rem;
+    font-weight: 800;
+    line-height: 1.45;
+    max-width: 285px;
+    margin: 0;
+}
+
+.career-card-symbol {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFF7DF;
+    color: #D99A00;
+    border-radius: 13px;
+    font-size: 1.25rem;
+}
+
+.career-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #F3FAFE;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 26px;
+}
+
+.career-avatar {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--landing-primary);
+    background: #DDF3FC;
+    border-radius: 13px;
+    font-size: 1.35rem;
+}
+
+.career-profile-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.career-profile-info strong {
+    color: var(--landing-text);
+    font-size: 0.88rem;
+}
+
+.career-profile-info span {
+    color: var(--landing-muted);
+    font-size: 0.7rem;
+}
+
+.career-profile-check {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    color: #FFFFFF;
+    background: #20A46B;
+    border-radius: 50%;
+    font-size: 0.85rem;
+}
+
+.career-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.career-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.career-step-number {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--landing-primary-dark);
+    background: #E7F5FC;
+    border-radius: 11px;
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+
+.career-step-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.career-step-content strong {
+    color: var(--landing-text);
+    font-size: 0.87rem;
+}
+
+.career-step-content span {
+    color: var(--landing-muted);
+    font-size: 0.73rem;
+    line-height: 1.5;
+}
+
+.career-step-check,
+.career-step-arrow {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 1.05rem;
+}
+
+.career-step-check {
+    color: #20A46B;
+}
+
+.career-step-arrow {
+    color: #A1B3C4;
+}
+
+.career-card-bottom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--landing-border);
+    margin-top: 26px;
+    padding-top: 20px;
+}
+
+.career-card-bottom-icon {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--landing-primary);
+    background: #E7F5FC;
+    border-radius: 12px;
+    font-size: 1.1rem;
+}
+
+.career-card-bottom div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.career-card-bottom strong {
+    font-size: 0.82rem;
+}
+
+.career-card-bottom span {
+    color: var(--landing-muted);
+    font-size: 0.72rem;
+}
+
+
+/* ---------------------------------------------------------
+   6. FLOATING NOTES
+--------------------------------------------------------- */
+
+.floating-note {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: #FFFFFF;
+    border: 1px solid rgba(220, 238, 247, 0.95);
+    border-radius: 15px;
+    padding: 13px 16px;
+    box-shadow: 0 12px 35px rgba(7, 85, 143, 0.12);
+    z-index: 3;
+    animation: floatingMovement 5s ease-in-out infinite;
+}
+
+.floating-note-top {
+    top: 55px;
+    right: -5px;
+}
+
+.floating-note-bottom {
+    bottom: 45px;
+    left: -25px;
+    animation-delay: 1s;
+}
+
+.floating-note-icon {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--landing-primary);
+    background: #E7F5FC;
+    border-radius: 11px;
+}
+
+.floating-note-icon-gold {
+    color: #C58C00;
+    background: #FFF5D7;
+}
+
+.floating-note div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.floating-note strong {
+    color: var(--landing-text);
+    font-size: 0.79rem;
+}
+
+.floating-note span {
+    color: var(--landing-muted);
+    font-size: 0.68rem;
+}
+
+@keyframes floatingMovement {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+
+/* ---------------------------------------------------------
+   7. SECTION HEADINGS
+--------------------------------------------------------- */
+
+.section-heading {
+    max-width: 720px;
+    margin: 0 auto 55px;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    color: var(--landing-primary);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    margin-bottom: 16px;
+}
+
+.section-heading h2,
+.process-intro h2,
+.landing-final-cta h2 {
+    color: var(--landing-text);
+    font-size: clamp(2rem, 3.4vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 span,
+.process-intro h2 span,
+.landing-final-cta h2 span {
+    color: var(--landing-primary);
+}
+
+.section-heading p {
+    color: var(--landing-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* ---------------------------------------------------------
+   8. BENEFITS
+--------------------------------------------------------- */
+
+.landing-benefits {
+    padding: 105px 0;
+    background: #FFFFFF;
+}
+
+.benefit-card {
+    height: 100%;
+    padding: 33px 29px;
+    border: 1px solid var(--landing-border);
+    border-radius: var(--landing-radius);
+    background: #FFFFFF;
+    transition: all 0.3s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--landing-shadow-hover);
+    border-color: #B9E4F5;
+}
+
+.benefit-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+}
+
+.benefit-icon-blue {
+    color: #078ACB;
+    background: #E4F5FC;
+}
+
+.benefit-icon-gold {
+    color: #BD8500;
+    background: #FFF5D9;
+}
+
+.benefit-icon-cyan {
+    color: #078FAD;
+    background: #E2F8FB;
+}
+
+.benefit-card h4 {
+    font-size: 1.13rem;
+    font-weight: 800;
+    margin-bottom: 13px;
+}
+
+.benefit-card p {
+    color: var(--landing-muted);
+    font-size: 0.91rem;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* ---------------------------------------------------------
+   9. PROCESS SECTION
+--------------------------------------------------------- */
+
+.landing-process {
+    padding: 105px 0;
+    background: var(--landing-bg);
+}
+
+.process-intro {
+    max-width: 440px;
+}
+
+.process-intro p {
+    color: var(--landing-muted);
+    font-size: 1rem;
+    line-height: 1.85;
+    margin-bottom: 27px;
+}
+
+.process-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.process-item {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    background: #FFFFFF;
+    border: 1px solid var(--landing-border);
+    border-radius: 17px;
+    padding: 23px;
+    transition: all 0.25s ease;
+}
+
+.process-item:hover {
+    transform: translateX(5px);
+    box-shadow: var(--landing-shadow);
+}
+
+.process-number {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    background: var(--landing-primary-dark);
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 0.83rem;
+}
+
+.process-item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.process-item-content h4 {
+    color: var(--landing-text);
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.process-item-content p {
+    color: var(--landing-muted);
+    font-size: 0.84rem;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.process-item-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--landing-primary);
+    background: #EAF7FD;
+    border-radius: 13px;
+    font-size: 1.25rem;
+}
+
+
+/* ---------------------------------------------------------
+   10. EMPLOYERS BANNER
+--------------------------------------------------------- */
+
+.landing-employers {
+    padding: 100px 0;
+    background: #FFFFFF;
+}
+
+.employer-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        120deg,
+        #07558F 0%,
+        #087CB5 55%,
+        #078ACB 100%
+    );
+    border-radius: 26px;
+    padding: 65px 60px;
+    color: #FFFFFF;
+}
+
+.employer-decoration {
+    position: absolute;
+    width: 370px;
+    height: 370px;
+    right: -100px;
+    top: -190px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+}
+
+.employer-eyebrow {
+    display: inline-block;
+    color: #A9E8FF;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    margin-bottom: 17px;
+}
+
+.employer-banner h2 {
+    max-width: 650px;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.25;
+    font-weight: 800;
+    margin-bottom: 19px;
+}
+
+.employer-banner p {
+    max-width: 600px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.98rem;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.employer-cta {
+    color: var(--landing-primary-dark);
+    border: none;
+    border-radius: 11px;
+    padding: 15px 23px;
+    font-weight: 800;
+    transition: all 0.25s ease;
+}
+
+.employer-cta:hover {
+    color: var(--landing-primary-dark);
+    background: #EAF7FD;
+    transform: translateY(-3px);
+}
+
+.employer-login-link {
+    font-size: 0.82rem !important;
+    margin-top: 14px !important;
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.employer-login-link a {
+    color: #FFFFFF;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+
+/* ---------------------------------------------------------
+   11. FINAL CTA
+--------------------------------------------------------- */
+
+.landing-final-cta {
+    padding: 85px 0 100px;
+    background:
+        radial-gradient(
+            circle at 50% 0,
+            rgba(66, 200, 245, 0.11),
+            transparent 45%
+        ),
+        #F8FCFE;
+}
+
+.landing-final-cta h2 {
+    max-width: 750px;
+    margin: 0 auto 18px;
+}
+
+.landing-final-cta p {
+    max-width: 610px;
+    color: var(--landing-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin: 0 auto 28px;
+}
+
+.landing-final-cta .btn {
+    padding: 15px 27px;
+}
+
+
+/* ---------------------------------------------------------
+   12. FOOTER
+--------------------------------------------------------- */
+
+.landing-footer {
+    padding: 65px 0 0;
+    background: #082B45;
+    color: #FFFFFF;
+}
+
+.footer-logo {
+    width: 135px;
+    height: auto;
+    object-fit: contain;
+}
+
+.footer-description {
+    max-width: 365px;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.89rem;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.landing-footer h5 {
+    color: #FFFFFF;
+    font-size: 0.92rem;
+    font-weight: 800;
+    margin-bottom: 21px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 13px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.86rem;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #FFFFFF;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 55px;
+    padding: 22px 0;
+}
+
+.footer-bottom p {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.79rem;
+    margin: 0;
+}
+
+.footer-bottom a {
+    color: #65CFF4;
+    font-weight: 700;
+}
+
+.footer-bottom a:hover {
+    color: #FFFFFF;
+}
+
+
+/* ---------------------------------------------------------
+   13. RESPONSIVE - TABLETS
+--------------------------------------------------------- */
+
+@media (max-width: 991.98px) {
+
+    .landing-navbar {
+        padding: 11px 0;
+    }
+
+    .landing-navbar .navbar-collapse {
+        padding: 20px 0 8px;
+        border-top: 1px solid var(--landing-border);
+        margin-top: 14px;
+    }
+
+    .landing-nav-links {
+        gap: 0;
+        margin-bottom: 15px;
+    }
+
+    .landing-nav-links .nav-link {
+        padding: 11px 5px !important;
+    }
+
+    .landing-nav-actions {
+        flex-wrap: wrap;
+    }
+
+    .landing-hero {
+        padding: 75px 0 85px;
+    }
+
+    .hero-content {
+        max-width: 750px;
+    }
+
+    .hero-visual {
+        max-width: 650px;
+        margin: 0 auto;
+        min-height: 520px;
+    }
+
+    .landing-benefits,
+    .landing-process {
+        padding: 80px 0;
+    }
+
+    .landing-employers {
+        padding: 75px 0;
+    }
+
+    .employer-banner {
+        padding: 50px 40px;
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   14. RESPONSIVE - MOBILE
+--------------------------------------------------------- */
+
+@media (max-width: 767.98px) {
+
+    .landing-hero {
+        padding: 65px 0 65px;
+    }
+
+    .hero-title {
+        font-size: clamp(2.35rem, 9vw, 3.3rem);
+    }
+
+    .hero-description {
+        font-size: 1rem;
+        line-height: 1.75;
+    }
+
+    .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-visual {
+        min-height: 490px;
+        padding: 25px 5px;
+    }
+
+    .career-card {
+        padding: 23px 19px;
+    }
+
+    .floating-note-top {
+        right: -2px;
+        top: 5px;
+    }
+
+    .floating-note-bottom {
+        left: -2px;
+        bottom: 0;
+    }
+
+    .floating-note {
+        padding: 10px 12px;
+    }
+
+    .floating-note strong {
+        font-size: 0.72rem;
+    }
+
+    .floating-note span {
+        font-size: 0.62rem;
+    }
+
+    .landing-benefits,
+    .landing-process {
+        padding: 70px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 38px;
+    }
+
+    .benefit-card {
+        padding: 27px 23px;
+    }
+
+    .process-item {
+        padding: 18px 15px;
+        gap: 13px;
+    }
+
+    .process-number {
+        width: 41px;
+        height: 41px;
+    }
+
+    .process-item-icon {
+        width: 37px;
+        height: 37px;
+        font-size: 1.05rem;
+    }
+
+    .landing-employers {
+        padding: 60px 0;
+    }
+
+    .employer-banner {
+        padding: 40px 25px;
+        border-radius: 20px;
+    }
+
+    .employer-banner h2 {
+        font-size: 2rem;
+    }
+
+    .employer-banner .text-lg-end {
+        text-align: left !important;
+    }
+
+    .landing-final-cta {
+        padding: 70px 0;
+    }
+
+    .landing-footer {
+        padding-top: 50px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        margin-top: 35px;
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   15. RESPONSIVE - SMALL MOBILE
+--------------------------------------------------------- */
+
+@media (max-width: 420px) {
+
+    .landing-navbar .juka-logo {
+        width: 120px;
+    }
+
+    .hero-title {
+        font-size: 2.25rem;
+    }
+
+    .career-card {
+        padding: 19px 15px;
+    }
+
+    .career-card-top h4 {
+        font-size: 1.1rem;
+    }
+
+    .career-profile {
+        padding: 11px;
+    }
+
+    .career-profile-info span {
+        font-size: 0.64rem;
+    }
+
+    .career-step {
+        gap: 10px;
+    }
+
+    .career-step-content strong {
+        font-size: 0.79rem;
+    }
+
+    .career-step-content span {
+        font-size: 0.66rem;
+    }
+
+    .floating-note {
+        max-width: 220px;
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   16. ACCESSIBILITY
+--------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .landing-page *,
+    .landing-page *::before,
+    .landing-page *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
