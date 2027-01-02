@@ -417,4 +417,14 @@ if ($isEmployer) {
     window.JUKA_BASE_URL = <?= json_encode(BASE_URL) ?>;
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap
+<script src="https://cdn.jsdelivr.net/npm/bootstrap.min.js"></script>
+
+<script>
+    window.JUKA_BASE_URL = <?= json_encode(BASE_URL) ?>;
+    window.JUKA_CSRF_TOKEN = <?= json_encode(csrfToken()) ?>;
+</script>
+
+<script src="<?= e(appUrl('assets/js/logout.js')) ?>"></script>
+
+</body>
+</html>
